@@ -15,6 +15,8 @@ int g0/0
   no shutdown
 exit
 
+
+!-- Advertise Networks --!
 router ospf 1
   network 192.168.10.0 0.0.0.255 area 0
   network 10.0.0.0 0.0.0.3 area 0
@@ -36,6 +38,8 @@ int g0/1
   no shutdown
 exit
 
+
+!-- Advertise Networks --!
 router ospf 2
   network 10.0.0.0 0.0.0.3 area 0
   network 10.0.0.4 0.0.0.3 area 0
@@ -54,6 +58,8 @@ int g0/1
   no shutdown
 exit
 
+
+!-- Advertise Networks --!
 router ospf 3
   network 10.0.0.4 0.0.0.3 area 0
   network 192.168.20.0 0.0.0.255 area 0
