@@ -1,4 +1,4 @@
-# Cisco Packet Tracer – DHCP Configuration
+# Cisco Packet Tracer – EIGRP (Enhanced Interior Gateway Routing Protocol) Configuration
 
 ## Router 1 Configuration
 
