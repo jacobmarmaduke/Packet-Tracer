@@ -6,4 +6,74 @@ en
 conf t
 
 int g0/0
-  ip address
+  ip address 10.0.0.1 255.255.255.252
+  no shutdown
+exit
+
+int g0/1
+  ip address 192.168.10.0 255.255.255.0
+  no shutdown
+exit
+
+!-- EIGRP Configuration --!
+
+router eigrp 100
+  network 10.0.0.0 0.0.0.3
+  network 192.168.10.0 0.0.0.255
+  no auto-summary
+exit
+
+
+## Router 2 Configuration
+
+en
+conf t
+
+int g0/0
+  ip address 10.0.0.2 0.0.0.3
+  no shutdown
+exit
+
+int g0/1
+  ip address 192.168.20.1 255.255.255.0
+  no shutdown
+exit
+
+int g0/2
+  ip address 10.0.0.5 255.255.255.252
+  no shutdown
+exit
+
+!-- EIGRP Configuration --!
+
+router eigrp 100
+  network 10.0.0.0 0.0.0.3
+  network 10.0.0.4 0.0.0.3
+  network 192.168.20.0 0.0.0.255
+  no auto-summary
+exit
+
+
+## Router 3 Configuration
+
+en
+conf t
+
+int g0/0
+  ip address 10.0.0.4 255.255.255.252
+  no shutdown
+exit
+
+int g0/1
+  ip address 192.168.30.1 255.255.255.0
+  no shutdown
+exit
+
+!-- EIGRP Configuration --!
+
+router eigrp 100
+  network 10.0.0.4 0.0.0.3
+  network 192.168.30.0 255.255.255.0
+  no auto-summary
+exit
+
