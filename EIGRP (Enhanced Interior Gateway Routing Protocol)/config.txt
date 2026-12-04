@@ -1,0 +1,9 @@
+# Cisco Packet Tracer – DHCP Configuration
+
+## Router 1 Configuration
+
+en
+conf t
+
+int g0/0
+  ip address
