@@ -1,0 +1,32 @@
+# Cisco Packet Tracer – SSH Configuration
+
+## Router 1 Configuration (from Laptop terminal)
+
+en
+conf t
+hostname R1
+
+int g0/1
+  ip address 192.168.10.1 255.255.255.0
+  no shutdown
+exit
+
+ip domain-name lab.local
+username admin secret Lab123!
+enable secret Cisco123!
+exit
+
+
+## On Router 1
+
+en
+conf t
+
+crypto key generate rsa !-- For modulus size type 1024 --!
+ip ssh version 2
+
+line vty 0 15
+login local
+transport input ssh
+exit
+
