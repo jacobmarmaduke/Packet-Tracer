@@ -1,0 +1,68 @@
+# Cisco Packet Tracer – NAT Overload (PAT) Configuration
+
+## Router 1 Configuration
+
+en
+conf t
+
+int g0/0
+  ip address 192.168.10.1 255.255.255.0
+  no shutdown
+exit
+
+int g0/0
+  ip address 10.0.0.2 255.255.255.252
+  no shutdown
+exit
+
+!-- Configure Default Route --!
+
+ip route 0.0.0.0 0.0.0.0 10.0.0.1
+exit
+
+
+## ISP Router Configuration
+
+en
+conf t
+
+int g0/0
+  ip address 10.0.0.1 255.255.255.252
+  no shutdown
+exit
+
+int g0/1
+  ip address 192.168.50.1 255.255.255.0
+  no shutdown
+exit
+
+!-- Set Static Route to 192.168.10.0 --!
+
+ip route 192.168.10.0 255.255.255.0 10.0.0.2
+exit
+
+
+
+!-- Configure NAT inside and outside (on R1) --!
+
+en
+conf t
+
+int g0/0
+  ip nat inside
+exit
+
+int g0/1
+  ip nat outside
+exit
+
+!-- Create Standard Access List to control what gets translated (on R1) --!
+
+access-list 1 permit 192.168.10.0 0.0.0.255
+exit
+
+!-- Enable NAT Overload (PAT) (on R1) --!
+
+ip nat inside source list 1 interface g0/1 overload
+exit
+
