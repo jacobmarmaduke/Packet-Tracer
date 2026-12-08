@@ -2,9 +2,8 @@
 
 ## Scenario 01 – VLAN Connectivity Failure
 
-**Issue:** PC1 unable to communicate with PC2 in the same VLAN
+**Problem:** PC1 unable to communicate with PC2 in the same VLAN
 
-**Objective:** Identify the cause of the connectivity issue and restore communication between devices
 
 ### Step 1 – Identify the Problem
 
