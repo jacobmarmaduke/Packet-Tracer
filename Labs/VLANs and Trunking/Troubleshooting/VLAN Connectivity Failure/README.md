@@ -21,14 +21,14 @@ I ran show vlan brief again to confirm Fa0/1 was now in VLAN 10
 
 **Verification:** I pinged between the two PCs again and got replies
 
+
 | Item | Details |
 |---|---|
-| Problem | PC1 couldn't reach PC2 in the same VLAN |
-| Device | Switch 1 |
-| Interface | Fa0/1 |
-| Cause | Port assigned to the wrong VLAN (20 instead of 10) |
-| Resolution | Reassigned Fa0/1 to VLAN 10 |
-| Verification | Successful ping |
+| Problem | VLAN 20 PCs on different switches couldn't ping |
+| Where | Fa0/24 trunk on Switch 1 |
+| Cause | VLAN 20 wasn't allowed on the trunk |
+| Fix | Added VLAN 20 to the allowed list |
+| Result | Ping worked |
 
 
 Takeaways:
@@ -37,7 +37,7 @@ Takeaways:
 - Always re-test after a change instead of assuming it worked
 
 Screenshots:
-- Step 1 Problem.png: failed ping
-- Step 2 Diagnosis.png: VLAN assignments
-- Step 3 Fix.png: corrected config
- -Step 4 Verify.png: successful ping
+- Problem.png: failed ping
+- Diagnosis.png: VLAN assignments
+- Fix.png: corrected config
+- Verify.png: successful ping
