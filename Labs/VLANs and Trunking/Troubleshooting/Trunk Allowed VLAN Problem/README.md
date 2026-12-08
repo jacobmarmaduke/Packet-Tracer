@@ -16,9 +16,7 @@ Tested connectivity between two PCs assigned to VLAN 20, with each PC connected 
 
 Used the following command on Switch 1:
 
-```cisco
-show interfaces trunk
-```
+`show interfaces trunk`
 
 **Finding:** VLAN 20 was missing from the allowed VLAN list on interface Fa0/24. Only VLAN 10 was permitted across the trunk
 
