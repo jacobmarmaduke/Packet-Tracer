@@ -24,12 +24,12 @@ Used the following command on Switch 1:
 
 Update the trunk configuration to allow both VLANs
 
-
+```
 conf t
 int fa0/24
 switchport trunk allowed vlan 10,20
 end
-
+```
 
 Verify configuration using:
 
