@@ -33,6 +33,7 @@ end
 
 Verify configuration using `show vlan brief`
 
+
 **Result:** Fa0/1 was correctly assigned to VLAN 10
 
 ### Step 4 – Verify Connectivity
