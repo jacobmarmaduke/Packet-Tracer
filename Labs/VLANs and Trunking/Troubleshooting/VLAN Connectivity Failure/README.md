@@ -22,7 +22,7 @@ Verification: I pinged between the two PCs again and got replies
 | Item | Details |
 |---|---|
 | Problem | PC1 couldn't reach PC2 in the same VLAN |
-| Device | Switch |
+| Device | Switch 1 |
 | Interface | Fa0/1 |
 | Root cause | Port assigned to the wrong VLAN (20 instead of 10) |
 | Resolution | Reassigned Fa0/1 to VLAN 10 |
