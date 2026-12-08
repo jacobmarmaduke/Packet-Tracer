@@ -11,15 +11,14 @@ Tested connectivity between two PCs that were expected to communicate within VLA
 
 **Result:** Ping failed
 
+
 ### Step 2 – Diagnose the Issue
 
-Used the following command to inspect VLAN assignments:
+Used the 'show vlan brief' command to pull up the VLAN assignments:
 
-`
-show vlan brief
-`
 
 **Finding:** Interface Fa0/1 was assigned to VLAN 20 instead of VLAN 10
+
 
 ### Step 3 – Apply the Fix
 
