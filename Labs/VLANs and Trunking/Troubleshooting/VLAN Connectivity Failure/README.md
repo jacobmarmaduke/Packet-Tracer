@@ -24,9 +24,9 @@ Resolution	Reassigned Fa0/1 to VLAN 10
 Verification	Successful ping
 
 Takeaways:
-If two hosts in the same subnet can't ping each other, check the switch port VLAN assignments early
-`show vlan brief` shows which ports are in which VLAN
-Always re-test after a change instead of assuming it worked
+- If two hosts in the same subnet can't ping each other, check the switch port VLAN assignments early
+- `show vlan brief` shows which ports are in which VLAN
+- Always re-test after a change instead of assuming it worked
 
 Screenshots:
 Step 1 Problem.png: failed ping
