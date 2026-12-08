@@ -1,6 +1,6 @@
 # VLANs and Trunking – Troubleshooting
 
-## Case 01 – VLAN Connectivity Failure
+## Scenario 01 – VLAN Connectivity Failure
 
 **Issue:** PC1 unable to communicate with PC2 in the same VLAN
 
@@ -16,28 +16,28 @@ Tested connectivity between two PCs that were expected to communicate within VLA
 
 Used the following command to inspect VLAN assignments:
 
-```cisco
+`
 show vlan brief
-```
+`
 
 **Finding:** Interface Fa0/1 was assigned to VLAN 20 instead of VLAN 10
 
 ### Step 3 – Apply the Fix
 
-Reassigned the switch port to the correct VLAN
+Reassign the switch port to the correct VLAN
 
-```cisco
+```
 conf t
 int fa0/1
 switchport access vlan 10
 end
 ```
 
-Verified the configuration using:
+Verify configuration using:
 
-```cisco
+`
 show vlan brief
-```
+`
 
 **Result:** Fa0/1 was correctly assigned to VLAN 10
 
@@ -60,8 +60,8 @@ Repeated the ping test between the two PCs
 
 ### What I Learned
 
-- How incorrect VLAN assignments affect network connectivity
-- How to use `show vlan brief` to investigate VLAN membership
+- Incorrect VLAN assignments affect network connectivity
+- Use the `show vlan brief` command to see the VLANs and what interface they are applied to
 - How to correct switch port VLAN assignments
 - How to verify connectivity after applying a fix
 
