@@ -14,7 +14,11 @@ Tested connectivity between two PCs that were expected to communicate within VLA
 
 ### Step 2 – Diagnose the Issue
 
-Used the 'show vlan brief' command to pull up the VLAN assignments:
+Used the 
+'
+show vlan brief
+'
+command to pull up the VLAN assignments:
 
 
 **Finding:** Interface Fa0/1 was assigned to VLAN 20 instead of VLAN 10
