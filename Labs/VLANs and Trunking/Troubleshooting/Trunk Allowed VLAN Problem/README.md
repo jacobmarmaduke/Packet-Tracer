@@ -1,6 +1,6 @@
 ---
 
-## Case 02 – VLAN Traffic Not Passing Between Switches
+## Scenario 02 – VLAN Traffic Not Passing Between Switches
 
 **Issue:** Devices in VLAN 20 connected to different switches were unable to communicate
 
