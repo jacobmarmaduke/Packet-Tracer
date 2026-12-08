@@ -2,14 +2,14 @@
 
 ## Scenario 01 – VLAN Connectivity Failure
 
-**Problem:** PC1 unable to communicate with PC2 in the same VLAN
+**Issue:** PC1 unable to communicate with PC2 in the same VLAN
 
 
 ### Step 1 – Identify the Problem
 
 Tested connectivity between two PCs that were expected to communicate within VLAN 10
 
-**Result:** The ping failed, indicating a connectivity issue
+**Result:** Ping failed
 
 ### Step 2 – Diagnose the Issue
 
