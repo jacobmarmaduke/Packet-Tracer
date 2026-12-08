@@ -24,7 +24,7 @@ show interfaces trunk
 
 ### Step 3 – Apply the Fix
 
-Updated the trunk configuration to allow both VLANs
+Update the trunk configuration to allow both VLANs
 
 ```cisco
 conf t
@@ -33,7 +33,7 @@ switchport trunk allowed vlan 10,20
 end
 ```
 
-Verified the configuration using:
+Verify configuration using:
 
 ```cisco
 show interfaces trunk
@@ -60,9 +60,9 @@ Repeated the ping test between the two VLAN 20 PCs
 
 ### What I Learned
 
-- How allowed VLAN lists control which VLANs can cross a trunk
-- How to use `show interfaces trunk` to troubleshoot trunk connections
-- How to modify the allowed VLAN list
+- That the allowed VLAN lists control which VLANs can cross a trunk
+- To use `show interfaces trunk` to troubleshoot trunk connections
+- The ways to modify the allowed VLAN list
 - How to verify VLAN connectivity after correcting a trunk configuration
 
 ### Screenshots
