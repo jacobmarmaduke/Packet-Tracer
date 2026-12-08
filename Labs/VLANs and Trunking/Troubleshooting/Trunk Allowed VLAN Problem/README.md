@@ -24,18 +24,16 @@ Used the following command on Switch 1:
 
 Update the trunk configuration to allow both VLANs
 
-```cisco
+`
 conf t
 int fa0/24
 switchport trunk allowed vlan 10,20
 end
-```
+`
 
 Verify configuration using:
 
-```cisco
-show interfaces trunk
-```
+`show interfaces trunk`
 
 **Result:** VLANs 10 and 20 were both allowed across the trunk connection
 
@@ -58,7 +56,7 @@ Repeated the ping test between the two VLAN 20 PCs
 
 ### What I Learned
 
-- That the allowed VLAN lists control which VLANs can cross a trunk
+- That you can control which VLANs are allowed to cross a trunk
 - To use `show interfaces trunk` to troubleshoot trunk connections
 - The ways to modify the allowed VLAN list
 - How to verify VLAN connectivity after correcting a trunk configuration
