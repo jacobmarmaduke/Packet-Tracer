@@ -1,4 +1,4 @@
-# VLANs and Trunking – Troubleshooting
+---
 
 ## Scenario 01 – VLAN Connectivity Failure
 
