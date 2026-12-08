@@ -29,7 +29,7 @@ Takeaways:
 - Always re-test after a change instead of assuming it worked
 
 Screenshots:
-Step 1 Problem.png: failed ping
-Step 2 Diagnosis.png: VLAN assignments
-Step 3 Fix.png: corrected config
-Step 4 Verify.png: successful ping
+- Step 1 Problem.png: failed ping
+- Step 2 Diagnosis.png: VLAN assignments
+- Step 3 Fix.png: corrected config
+ -Step 4 Verify.png: successful ping
