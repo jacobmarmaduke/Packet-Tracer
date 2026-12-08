@@ -4,7 +4,9 @@
 
 Problem: PC1 couldn't ping PC2, even though both were supposed to be in VLAN 10
 
+
 Diagnosis: I ran `show vlan brief` on Switch 1 and saw that Fa0/1 was in VLAN 20 instead of VLAN 10. That put PC1 in a different VLAN than PC2, so they couldn't talk to each other
+
 
 Fix: I moved the port to the right VLAN:
 
@@ -27,6 +29,7 @@ Verification: I pinged between the two PCs again and got replies
 | Cause | Port assigned to the wrong VLAN (20 instead of 10) |
 | Resolution | Reassigned Fa0/1 to VLAN 10 |
 | Verification | Successful ping |
+
 
 Takeaways:
 - If two hosts in the same subnet can't ping each other, check the switch port VLAN assignments early
