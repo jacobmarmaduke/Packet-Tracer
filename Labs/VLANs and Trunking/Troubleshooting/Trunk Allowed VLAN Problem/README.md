@@ -1,28 +1,16 @@
 ---
 
-## Scenario 02 – VLAN Traffic Not Passing Between Switches
+## Scenario 02: VLAN Traffic Not Passing Between Switches
 
-**Issue:** Devices in VLAN 20 connected to different switches were unable to communicate
+**Problem:** Two PCs in VLAN 20, each connected to a different switch, couldn't ping each other.
 
-**Objective:** Identify why VLAN 20 traffic was not passing through the trunk connection and restore connectivity
+### Diagnosis
 
-### Step 1 – Identify the Problem
+I ran `show interfaces trunk` on Switch 1 and saw that VLAN 20 was missing from the allowed VLAN list on Fa0/24. Only VLAN 10 was allowed across the trunk, so VLAN 20 traffic couldn't get to the other switch.
 
-Tested connectivity between two PCs assigned to VLAN 20, with each PC connected to a different switch
+**Fix**
 
-**Result:** The ping failed, indicating a problem with VLAN traffic crossing the trunk
-
-### Step 2 – Diagnose the Issue
-
-Used the following command on Switch 1:
-
-`show interfaces trunk`
-
-**Finding:** VLAN 20 was missing from the allowed VLAN list on interface Fa0/24. Only VLAN 10 was permitted across the trunk
-
-### Step 3 – Apply the Fix
-
-Update the trunk configuration to allow both VLANs
+I updated the trunk to allow both VLANs:
 
 ```
 conf t
@@ -31,39 +19,41 @@ switchport trunk allowed vlan 10,20
 end
 ```
 
-Verify configuration using:
+I ran `show interfaces trunk` again to confirm VLANs 10 and 20 were both allowed
 
-`show interfaces trunk`
+### Verification
 
-**Result:** VLANs 10 and 20 were both allowed across the trunk connection
+I repeated the ping test between the two VLAN 20 PCs and got replies, so VLAN 20 traffic was passing between the switches again.
 
-### Step 4 – Verify Connectivity
-
-Repeated the ping test between the two VLAN 20 PCs
-
-**Result:** Successful ping responses confirmed that VLAN 20 traffic was passing between the switches again
-
-### Troubleshooting Summary
 
 | Item | Details |
 |---|---|
-| Problem | VLAN traffic not passing between switches |
-| Affected Device | Switch 1 |
-| Affected Interface | Fa0/24 |
-| Root Cause | VLAN 20 missing from allowed VLAN list |
-| Resolution | Allowed VLANs 10 and 20 on trunk |
-| Verification | Successful ping |
+| Problem | VLAN 20 PCs on different switches couldn't ping |
+| Where | Fa0/24 trunk on Switch 1 |
+| Cause | VLAN 20 wasn't allowed on the trunk |
+| Fix | Added VLAN 20 to the allowed list |
+| Result | Ping worked |
+### Takeaways
 
-### What I Learned
-
-- That you can control which VLANs are allowed to cross a trunk
-- To use `show interfaces trunk` to troubleshoot trunk connections
-- The ways to modify the allowed VLAN list
-- How to verify VLAN connectivity after correcting a trunk configuration
+- You can control which VLANs are allowed to cross a trunk.
+- `show interfaces trunk` is the go-to command for troubleshooting trunk links.
+- If two hosts in the same VLAN on different switches can't ping, check the trunk's allowed VLAN list.
+- Always re-test after a change instead of assuming it worked.
 
 ### Screenshots
 
-1. `Step 1 Problem.png` – Failed ping between VLAN 20 devices
-2. `Step 2 Diagnosis.png` – Trunk configuration showing VLAN 20 was not allowed
-3. `Step 3 Fix.png` – Corrected trunk allowed VLAN configuration
-4. `Step 4 Verify.png` – Successful ping after the correction
+**Step 1: Problem**
+
+![Step 1 Problem](screenshots/step1-problem.png)
+
+**Step 2: Diagnosis**
+
+![Step 2 Diagnosis](screenshots/step2-diagnosis.png)
+
+**Step 3: Fix**
+
+![Step 3 Fix](screenshots/step3-fix.png)
+
+**Step 4: Verify**
+
+![Step 4 Verify](screenshots/step4-verify.png)
