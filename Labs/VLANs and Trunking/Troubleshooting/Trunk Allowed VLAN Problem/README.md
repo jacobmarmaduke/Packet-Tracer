@@ -28,27 +28,15 @@ I ran `show interfaces trunk` again to confirm VLANs 10 and 20 were both allowed
 | Fix | Added VLAN 20 to the allowed list |
 | Result | Ping worked |
 
-### Takeaways
+Takeaways
 
 - You can control which VLANs are allowed to cross a trunk
 - `show interfaces trunk` is the go-to command for troubleshooting trunk links
 - If two hosts in the same VLAN on different switches can't ping, check the trunk's allowed VLAN list
 - Always re-test after a change instead of assuming it worked
 
-### Screenshots
-
-**Step 1: Problem**
-
-![Step 1 Problem](screenshots/step1-problem.png)
-
-**Step 2: Diagnosis**
-
-![Step 2 Diagnosis](screenshots/step2-diagnosis.png)
-
-**Step 3: Fix**
-
-![Step 3 Fix](screenshots/step3-fix.png)
-
-**Step 4: Verify**
-
-![Step 4 Verify](screenshots/step4-verify.png)
+Screenshots:
+- Problem.png: failed ping
+- Diagnosis.png: trunk configuration showing VLAN 20 is not allowed
+- Fix.png: corrected config
+- Verify.png: successful ping
