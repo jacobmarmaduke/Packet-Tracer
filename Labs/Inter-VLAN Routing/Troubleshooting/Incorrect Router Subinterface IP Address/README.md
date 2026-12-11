@@ -15,7 +15,7 @@ end
 
 I ran `show ip interface brief` again to make sure the new address showed up
 
-**Verification:** I pinged the VLAN 20 gateway and then a PC in VLAN 10. Both worked
+**Verification:** I pinged the VLAN 20 gateway and then a PC in VLAN 10 and both worked
 
 ### Summary
 
@@ -25,14 +25,18 @@ I ran `show ip interface brief` again to make sure the new address showed up
 | Where | G0/0.20 on R1 |
 | Cause | Wrong IP on the subinterface |
 | Fix | Changed it to 192.168.20.1 |
-| Result | Gateway and inter-VLAN pings worked |
+| Result | Gateway and Inter-VLAN pings worked |
 
 Takeaways:
 
 - Each router subinterface is the gateway for its VLAN, so its IP has to match what the PCs use
 - A wrong gateway address will block anything leaving the subnet
 - `show ip interface brief` is a quick way to spot a bad interface IP
-- Test the gateway and inter-VLAN pings again after any change
+- Test the gateway and Inter-VLAN pings again after any change
 
-Screenshots
+Screenshots:
+- Problem.png: failed ping
+- Diagnosis.png: trunk configuration showing VLAN 20 is not allowed
+- Fix.png: corrected config
+- Verify.png: successful ping
 
