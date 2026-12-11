@@ -29,7 +29,7 @@ I ran `show interfaces trunk` again to confirm VLANs 10 and 20 were both allowed
 | Fix | Added VLAN 20 to the allowed list |
 | Result | Ping worked |
 
-Takeaways
+Takeaways:
 
 - You can control which VLANs are allowed on a trunk
 - `show interfaces trunk` is the go-to command for troubleshooting trunk links
