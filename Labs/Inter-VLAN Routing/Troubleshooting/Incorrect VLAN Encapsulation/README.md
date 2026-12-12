@@ -1,6 +1,6 @@
 ## Scenario 02: Incorrect VLAN Encapsulation
 
-**Problem:** A PC in VLAN 20 couldn't ping its default gateway.
+**Problem:** A PC in VLAN 20 couldn't ping its default gateway
 
 **Diagnosis:** I ran `show running-config` on R1 and saw that G0/0.20 was set to `encapsulation dot1Q 30` instead of 20. The router was expecting VLAN 30 tags on that subinterface, so it ignored the VLAN 20 traffic coming in
 
