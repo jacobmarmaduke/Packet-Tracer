@@ -7,7 +7,7 @@
 **Fix:** I changed the encapsulation to the right VLAN:
 
 ```
-enable
+en
 conf t
 int g0/0.20
 encapsulation dot1Q 20
