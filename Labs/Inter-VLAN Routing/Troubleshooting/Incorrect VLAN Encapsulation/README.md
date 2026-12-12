@@ -14,7 +14,7 @@ encapsulation dot1Q 20
 end
 ```
 
-**Verification:** I pinged the VLAN 20 gateway (192.168.20.1) and a PC in VLAN 10 (192.168.10.10). Both worked
+**Verification:** I pinged the VLAN 20 gateway (192.168.20.1) and a PC in VLAN 10 (192.168.10.11). Both worked
 
 ### Summary
 
