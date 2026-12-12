@@ -24,10 +24,10 @@ I ran show vlan brief again to confirm Fa0/1 was now in VLAN 10
 
 | Item | Details |
 |---|---|
-| Problem | VLAN 20 PCs on different switches couldn't ping |
-| Where | Fa0/24 trunk on Switch 1 |
-| Cause | VLAN 20 wasn't allowed on the trunk |
-| Fix | Added VLAN 20 to the allowed list |
+| Problem | PC1 couldn't ping PC2 in the same VLAN |
+| Where | Fa0/1 on the Switch 1 |
+| Cause | Port was in VLAN 20 instead of VLAN 10 |
+| Fix | Moved Fa0/1 to VLAN 10 |
 | Result | Ping worked |
 
 
