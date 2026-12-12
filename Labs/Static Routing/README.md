@@ -1,14 +1,14 @@
-# Static Routing – Cisco Packet Tracer Lab
+# Static Routing: Cisco Packet Tracer Lab
 
-## Objective
-Connect two separate LAN networks using two routers and configure static routes to allow communication between them.
+## Overview
+I connected two separate LANs with two routers and set up static routes so PCs on each side could reach each other
 
-## Network Equipment
-- 2 Cisco 1941 Routers
-- 2 Cisco 2960 Switches
+## Equipment
+- 2 Cisco 1941 routers
+- 2 Cisco 2960 switches
 - 4 PCs
 
-## Network Addressing
+## Router Addressing
 
 | Device | Interface | IP Address |
 |---|---|---|
@@ -28,28 +28,20 @@ Connect two separate LAN networks using two routers and configure static routes 
 
 Subnet mask for all PCs: 255.255.255.0
 
-## Skills Demonstrated
-- Router interface configuration
-- IP addressing and subnetting
-- Static route configuration
-- Next-hop routing
-- Routing table verification
-- Network connectivity testing
-- Troubleshooting
+## What I Did
+- Configured the router interfaces and IP addresses
+- Added a static route on each router pointing to the other LAN through the next hop
+- Checked the routing tables
+- Tested connectivity between the routers and between PCs on different networks
 
-## Cisco Technologies
-- IPv4
-- Static routing
-- Connected routes
-- Routing tables
+## Testing
+- Used `show ip interface brief` to check the interfaces
+- Used `show ip route` to check the routing tables
+- Used `show running-config` to confirm the static routes
+- Pinged between the two routers
+- Pinged between PCs on separate networks
 
-## Testing and Verification
-- Verify interfaces using `show ip interface brief`.
-- Verify routing tables using `show ip route`.
-- Verify static routes using `show running-config`.
-- Ping between the two routers.
-- Ping between PCs on separate networks.
+## Takeaway
+Routers only know about networks they're connected to, so static routes with a next-hop address are needed to reach the others
 
 
-## Conclusion
-This lab demonstrates how static routes allow routers to forward traffic between separate networks using manually configured next-hop addresses.
