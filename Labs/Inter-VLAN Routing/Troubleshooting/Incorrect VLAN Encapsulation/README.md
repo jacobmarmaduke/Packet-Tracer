@@ -29,23 +29,12 @@ end
 Takeaways:
 
 - The number in `encapsulation dot1Q` has to match the VLAN the subinterface is serving
-- With the wrong tag, the router won't pick up that VLAN's traffic on the subinterface
-- `show running-config` is a good way to catch subinterface mistakes like this
+- With the wrong encapsulation tag the router won't pick up that VLAN's traffic on the subinterface
+- `show running-config` is a good way to catch all kinds of mistakes
 
-### Screenshots
+Screenshots:
+- Problem.png: failed ping
+- Diagnosis.png: incorrect encapsulation on subinterface
+- Fix.png: corrected config
+- Verify.png: successful ping
 
-**Step 1: Problem**
-
-![Step 1 Problem](screenshots/step1-problem.png)
-
-**Step 2: Diagnosis**
-
-![Step 2 Diagnosis](screenshots/step2-diagnosis.png)
-
-**Step 3: Fix**
-
-![Step 3 Fix](screenshots/step3-fix.png)
-
-**Step 4: Verify**
-
-![Step 4 Verify](screenshots/step4-verify.png)
