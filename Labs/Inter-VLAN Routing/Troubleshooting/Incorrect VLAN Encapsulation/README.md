@@ -8,8 +8,8 @@
 
 ```
 enable
-configure terminal
-interface g0/0.20
+conf t
+int g0/0.20
 encapsulation dot1Q 20
 end
 ```
