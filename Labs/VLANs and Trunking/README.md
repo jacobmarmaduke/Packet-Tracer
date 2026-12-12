@@ -36,6 +36,6 @@ I built a small network with two VLANs and connected two switches with a trunk l
 - Confirmed PCs in different VLANs couldn't ping each other, since there's no inter-VLAN routing
 
 
-## Takeaway
+## Conclusion
 This lab covered the basics of VLAN segmentation and trunking between switches
 
