@@ -1,7 +1,7 @@
 # Inter-VLAN Routing – Cisco Packet Tracer Lab
 
 ## Objective
-Configure router-on-a-stick to allow communication between two separate VLANs using a single physical router interface.
+Configure router-on-a-stick to allow communication between two separate VLANs using a single physical router interface
 
 ## Network Equipment
 - 1 Cisco 1941 Router
@@ -31,11 +31,13 @@ Configure router-on-a-stick to allow communication between two separate VLANs us
 - Inter-VLAN routing
 
 ## Testing and Verification
-- Verify VLAN configuration using `show vlan brief`.
-- Verify trunk links using `show interfaces trunk`.
-- Verify router interfaces using `show ip interface brief`.
-- Test connectivity between VLAN 10 and VLAN 20.
-- Verify PCs can reach their default gateways.
+- Verify VLAN configuration using `show vlan brief`
+- Verify trunk links using `show interfaces trunk`
+- Verify router interfaces using `show ip interface brief`
+- Test connectivity between VLAN 10 and VLAN 20
+- Verify PCs can reach their default gateways
 
 ## Conclusion
-This lab demonstrates how a Cisco router can route traffic between multiple VLANs using router-on-a-stick and 802.1Q encapsulation.
+This lab demonstrates how a Cisco router can route traffic between multiple VLANs using router-on-a-stick and 802.1Q encapsulation
+
+
