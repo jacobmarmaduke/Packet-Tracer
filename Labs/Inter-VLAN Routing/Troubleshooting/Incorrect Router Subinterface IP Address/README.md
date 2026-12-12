@@ -2,7 +2,7 @@
 
 **Problem:** PC3 in VLAN 20 couldn't ping its default gateway or reach anything in VLAN 10
 
-**Diagnosis:** I ran `show ip interface brief` on R1 and saw that G0/0.20 had the IP 192.168.20.254 instead of 192.168.20.1, so it didn't match the gateway the PCs were using
+**Diagnosis:** I ran `show ip interface brief` on R1 and saw that G0/0.20 had the IP 192.168.20.254 instead of 192.168.20.1 so it didn't match the gateway the PCs were using
 
 **Fix:** I changed the IP on the subinterface:
 
@@ -36,7 +36,7 @@ Takeaways:
 
 Screenshots:
 - Problem.png: failed ping
-- Diagnosis.png: trunk configuration showing VLAN 20 is not allowed
+- Diagnosis.png: incorrect subinterface IP address
 - Fix.png: corrected config
 - Verify.png: successful ping
 
