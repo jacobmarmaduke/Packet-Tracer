@@ -29,23 +29,11 @@ end
 Takeaways:
 
 - A static route needs the right next-hop address to work
-- `show ip route` is a quick way to spot a bad route
-- A route can be in the config and still point to an address that doesn't exist
+- `show ip route` is a way to see all the routes
+- A route can be in the config and still point to an address that is not on the network
 
 Screenshots:
-
-**Step 1: Problem**
-
-![Step 1 Problem](screenshots/step1-problem.png)
-
-**Step 2: Diagnosis**
-
-![Step 2 Diagnosis](screenshots/step2-diagnosis.png)
-
-**Step 3: Fix**
-
-![Step 3 Fix](screenshots/step3-fix.png)
-
-**Step 4: Verify**
-
-![Step 4 Verify](screenshots/step4-verify.png)
+- Problem.png: failed ping
+- Diagnosis.png: incorrect static route
+- Fix.png: corrected config
+- Verify.png: successful ping
