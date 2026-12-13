@@ -20,8 +20,8 @@ end
 
 | Item | Details |
 |---|---|
-| Problem | PC1 couldn't ping PC2 across the two LANs |
-| Where | Static route on R1 (Cisco 1941) |
+| Problem | PC1 couldn't ping PC3 across the two LANs |
+| Where | Static route on R1 |
 | Cause | Next hop was 10.0.0.3 instead of 10.0.0.2 |
 | Fix | Replaced the route with the right next hop |
 | Result | Ping worked |
