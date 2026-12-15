@@ -19,7 +19,7 @@ end
 
 | Item | Details |
 |---|---|
-| Problem | PC1 couldn't ping PC2 across the two LANs |
+| Problem | PC1 couldn't ping PC3 across the two LANs |
 | Where | Static route on R2 |
 | Cause | No return route to 192.168.10.0/24 |
 | Fix | Added the route with 10.0.0.1 as the next hop |
