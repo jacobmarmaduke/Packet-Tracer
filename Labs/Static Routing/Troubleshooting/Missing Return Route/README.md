@@ -36,4 +36,3 @@ Screenshots:
 - Fix.png: corrected config
 - Verify.png: successful ping
 
-- 
