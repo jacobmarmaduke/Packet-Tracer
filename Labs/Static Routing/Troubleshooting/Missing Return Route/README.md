@@ -2,7 +2,7 @@
 
 **Problem:** PC1 couldn't ping PC3 because R2 didn't have a route back to PC1's LAN
 
-**Diagnosis:** I ran `show ip route` on R2 and saw that the route to 192.168.10.0/24 was missing. The pings from PC1 were reaching PC2, but R2 had no way to send the replies back
+**Diagnosis:** I ran `show ip route` on R2 and saw that the route to 192.168.10.0/24 was missing. The pings from PC1 were reaching PC3, but R2 had no way to send the replies back
 
 **Fix:** I added the missing static route:
 
