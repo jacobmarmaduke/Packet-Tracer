@@ -33,20 +33,10 @@ Takeaways:
 - `show ip ospf neighbor` shows if adjacency is up
 - The wildcard mask controls which interface addresses get matched
 
-### Screenshots
+Screenshots:
+- Problem.png: missing neighbor
+- Diagnosis.png: wrong network statement
+- Fix.png: corrected network statement
+- Verify.png: restored OSPF neighbor
 
-**Step 1: Problem**
-
-![Step 1 Problem](screenshots/step1-problem.png)
-
-**Step 2: Diagnosis**
-
-![Step 2 Diagnosis](screenshots/step2-diagnosis.png)
-
-**Step 3: Fix**
-
-![Step 3 Fix](screenshots/step3-fix.png)
-
-**Step 4: Verify**
-
-![Step 4 Verify](screenshots/step4-verify.png)
+  
