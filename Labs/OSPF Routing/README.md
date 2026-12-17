@@ -1,14 +1,14 @@
-# OSPF Routing – Cisco Packet Tracer Lab
+# OSPF Routing: Cisco Packet Tracer Lab
 
-## Objective
-Configure Open Shortest Path First (OSPF) across three Cisco routers to dynamically exchange routing information and allow communication between multiple LAN networks.
+## Overview
+I set up OSPF on three routers so the LANs on each end could reach each other without any static routes
 
-## Network Equipment
-- 3 Cisco 1941 Routers
-- 2 Cisco 2960 Switches
+## Equipment
+- 3 Cisco 1941 routers
+- 2 Cisco 2960 switches
 - 4 PCs
 
-## Network Addressing
+## Router Addressing
 
 | Device | Interface | IP Address |
 |---|---|---|
@@ -28,30 +28,20 @@ Configure Open Shortest Path First (OSPF) across three Cisco routers to dynamica
 | PC3 | 192.168.20.11 | 192.168.20.1 |
 | PC4 | 192.168.20.12 | 192.168.20.1 |
 
-Subnet mask for PCs: 255.255.255.0
+Subnet mask for all PCs: 255.255.255.0
 
-## Skills Demonstrated
-- OSPF configuration
-- Dynamic routing
-- OSPF neighbor relationships
-- OSPF Area 0
-- Network advertisement
-- Routing table verification
-- Multi-router communication
-- Connectivity testing
+## What I Did
+- Configured the router interfaces and IP addresses
+- Turned on OSPF in Area 0 on all three routers and added the network statements
+- Checked that the neighbors came up and the routes showed up in the routing tables
+- Tested connectivity between PCs on different networks
 
-## Cisco Technologies
-- OSPF
-- IPv4
-- Dynamic routing
-- Routing tables
+## Testing
+- Used `show ip interface brief` to check the interfaces
+- Used `show ip ospf neighbor` to check the neighbors
+- Used `show ip route` to check the OSPF routes
+- Used `show ip protocols` to check the OSPF config
+- Pinged between all the PCs across the different networks
 
-## Testing and Verification
-- Verify interfaces using `show ip interface brief`.
-- Verify OSPF neighbors using `show ip ospf neighbor`.
-- Verify OSPF routes using `show ip route`.
-- Verify OSPF configuration using `show ip protocols`.
-- Test connectivity between all PCs across different networks.
-
-## Conclusion
-This lab demonstrates how OSPF dynamically exchanges routing information between multiple routers, allowing different networks to communicate without manually configuring static routes.
+## Takeaway
+With OSPF the routers learn each other's networks on their own, so there's no need to type in static routes on every router
