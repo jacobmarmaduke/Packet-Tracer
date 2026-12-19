@@ -1,16 +1,14 @@
-# Lab 05 – DHCP Configuration
+# Lab 05: DHCP Configuration
 
 ## Overview
-This lab demonstrates how to configure a Cisco router as a DHCP server to automatically assign IP addresses and network settings to client devices.
+I set up a Cisco router as a DHCP server for two LANs so the PCs get their IP settings automatically instead of being configured by hand
 
-The router provides DHCP services for two separate LANs, allowing PCs to obtain their network configurations automatically instead of requiring manual IP configuration.
-
-## Network Topology
-- 1 Cisco 1941 Router
-- 2 Cisco 2960 Switches
+## Equipment
+- 1 Cisco 1941 router
+- 2 Cisco 2960 switches
 - 4 PCs
 
-## IP Addressing
+## Addressing
 
 | Device | Interface | IP Address | Subnet Mask |
 |---|---|---|---|
@@ -21,38 +19,26 @@ The router provides DHCP services for two separate LANs, allowing PCs to obtain 
 | PC3 | DHCP | Automatic | Automatic |
 | PC4 | DHCP | Automatic | Automatic |
 
-### Network Details
+## Networks
 
 | Network | Subnet | Default Gateway |
 |---|---|---|
 | LAN 1 | 192.168.10.0/24 | 192.168.10.1 |
 | LAN 2 | 192.168.20.0/24 | 192.168.20.1 |
 
-## Configuration
-The router is configured with two DHCP pools:
+## What I Did
+- Set static IPs on the router interfaces
+- Created two DHCP pools: `LAN1` for 192.168.10.0/24 and `LAN2` for 192.168.20.0/24
+- Excluded the addresses reserved for network devices, 192.168.10.1 - 192.168.10.10 and 192.168.20.1 - 192.168.20.10
+- Set the default gateway and DNS server in each pool
+- Checked that the PCs picked up their settings and could ping across the LANs
 
-- **LAN1-POOL:** Assigns IP addresses to devices on the 192.168.10.0/24 network.
-- **LAN2-POOL:** Assigns IP addresses to devices on the 192.168.20.0/24 network.
+## Testing
+- `show ip dhcp pool` to check the pools
+- `show ip dhcp binding` to see which addresses were handed out
+- `show ip dhcp server statistics` to check the DHCP server stats
+- `ipconfig` on a PC to see the settings it received
 
-The configuration also includes:
-- Excluded IP addresses reserved for network infrastructure.
-- Default gateway assignments through DHCP.
-- DNS server configuration.
-- Router interfaces configured with static IP addresses.
+## Takeaway
+A router can act as the DHCP server for multiple LANs, with a separate pool for each one
 
-## Verification and Testing
-The following commands and tests were used to verify DHCP functionality:
-
-- Display DHCP pool information `show ip dhcp pool`
-- Display addresses assigned to clients `show ip dhcp binding`
-- Display DHCP server statistics `show ip dhcp server statistics`
-- Display the IP configuration assigned to a PC`ipconfig`
-
-## Skills Demonstrated
-- Cisco IOS DHCP configuration
-- DHCP address pools
-- Excluded IP address ranges
-- Default gateway and DNS configuration
-- Automatic IP address assignment
-- Network connectivity testing
-- DHCP troubleshooting
