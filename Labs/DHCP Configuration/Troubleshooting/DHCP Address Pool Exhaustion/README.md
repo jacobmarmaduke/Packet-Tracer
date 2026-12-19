@@ -33,3 +33,10 @@ Takeaways:
 - If the whole usable range is excluded, clients get nothing
 - `show running-config` are good ways to check what's available in a DHCP pool, you can also use `show ip dhcp pool`
 
+
+Screenshots:
+- Problem.png: DHCP request failed
+- Diagnosis.png: entire address range was excluded
+- Fix.png: removed exclusion and set new one
+- Verify.png: DHCP request success
+
