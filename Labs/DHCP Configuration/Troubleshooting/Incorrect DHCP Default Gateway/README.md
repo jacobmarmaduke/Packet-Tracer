@@ -33,4 +33,9 @@ Takeaways:
 - A wrong gateway will block anything leaving the subnet/VLAN
 
 
+Screenshots:
+- Problem.png: failed ping
+- Diagnosis.png: wrong default gateway configured from DHCP pool
+- Fix.png: corrected DHCP pool information
+- Verify.png: successful ping
 
