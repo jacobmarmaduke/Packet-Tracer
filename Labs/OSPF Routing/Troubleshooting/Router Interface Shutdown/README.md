@@ -33,3 +33,9 @@ Takeaways:
 - `show ip interface brief` shows the interface status
 - `no shutdown` turns an administratively down interface back on
 
+Screenshots:
+- Problem.png: missing neighbor
+- Diagnosis.png: router interface down
+- Fix.png: brought interface back up
+- Verify.png: restored OSPF neighbor
+
