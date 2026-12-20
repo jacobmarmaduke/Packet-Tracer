@@ -1,4 +1,4 @@
-# Lab 05: DHCP Configuration
+# DHCP Configuration - Cisco Packet Tracer Lab
 
 ## Overview
 I set up a Cisco router as a DHCP server for two LANs so the PCs get their IP settings automatically instead of being configured by hand
