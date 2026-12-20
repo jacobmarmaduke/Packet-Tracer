@@ -1,4 +1,4 @@
-# HSRP Configuration: Cisco Packet Tracer Lab
+# HSRP Configuration - Cisco Packet Tracer Lab
 
 ## Overview
 I set up HSRP on two routers so the PCs have a backup default gateway if one router goes down
