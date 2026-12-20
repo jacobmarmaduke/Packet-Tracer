@@ -1,24 +1,14 @@
-# HSRP Configuration – Cisco Packet Tracer Lab
+# HSRP Configuration: Cisco Packet Tracer Lab
 
-## Objective
-Configure Hot Standby Router Protocol (HSRP) between two Cisco routers to provide default gateway redundancy and improve network availability.
+## Overview
+I set up HSRP on two routers so the PCs have a backup default gateway if one router goes down
 
-## Network Equipment
-- 2 Cisco 1941 Routers
-- 2 Cisco 2960 Switches
+## Equipment
+- 2 Cisco 1941 routers
+- 2 Cisco 2960 switches
 - 4 PCs
 
-## Skills Demonstrated
-- HSRP configuration
-- First Hop Redundancy Protocols (FHRP)
-- Virtual IP address configuration
-- Active and Standby router roles
-- Router priority configuration
-- HSRP preemption
-- Gateway redundancy
-- Network failover testing
-
-## IP Addressing
+## Addressing
 
 | Device | Interface | IP Address |
 |---|---|---|
@@ -27,11 +17,11 @@ Configure Hot Standby Router Protocol (HSRP) between two Cisco routers to provid
 | HSRP Virtual IP | — | 192.168.10.1 |
 | PCs | NIC | 192.168.10.x |
 
-Subnet Mask: `255.255.255.0`
+Subnet mask: `255.255.255.0`
 
-Default Gateway for all PCs: `192.168.10.1`
+Default gateway for all PCs: `192.168.10.1`
 
-## HSRP Configuration
+## HSRP Settings
 
 | Setting | Value |
 |---|---|
@@ -42,22 +32,20 @@ Default Gateway for all PCs: `192.168.10.1`
 | Active Router | R1 |
 | Standby Router | R2 |
 
-## Cisco Technologies
-- HSRP
-- First Hop Redundancy Protocol (FHRP)
-- Virtual IP addressing
-- Router priority and preemption
-- High availability
+## What I Did
+- Configured the router interfaces and IP addresses
+- Set up HSRP group 1 with a shared virtual IP of 192.168.10.1
+- Gave R1 a higher priority so it's the Active router, with R2 as Standby
+- Pointed all the PCs at the virtual IP as their default gateway
+- Tested failover by shutting down R1's interface
 
-## Testing and Verification
-- Verify HSRP status using `show standby brief`.
-- View detailed HSRP information using `show standby`.
-- Verify router interfaces using `show ip interface brief`.
-- Ping the virtual IP address from all PCs.
-- Shut down R1's interface to simulate a router failure.
-- Verify R2 takes over as the Active router.
-- Restore R1 and verify preemption.
+## Testing
+- `show standby brief` to check HSRP status
+- `show standby` for the detailed HSRP info
+- `show ip interface brief` to check the router interfaces
+- Pinged the virtual IP from all the PCs
+- Shut down R1's interface and confirmed R2 took over as Active
+- Brought R1 back up and confirmed it took the Active role back
 
-## Conclusion
-This lab demonstrates how HSRP provides network redundancy by allowing two routers to share a virtual default gateway. If the Active router fails, the Standby router automatically takes over, helping maintain network connectivity.
-
+## Takeaway
+The PCs only ever point at the virtual IP, so if the Active router fails the Standby one takes over and nothing has to change on the PCs
