@@ -34,4 +34,9 @@ Takeaways:
 - `show standby` and `show standby brief` shows the priority and the state of the router
 
 
+Screenshots:
+- Problem.png: R2 shows as the active router
+- Diagnosis.png: R2 had the higher priority and preempt on
+- Fix.png: removed preempt and change priority
+- Verify.png: R2 back as standby
 
