@@ -1,22 +1,20 @@
-# ACL (Standard) Configuration – Cisco Packet Tracer Lab
+# ACL (Standard) - Cisco Packet Tracer Lab
 
-## Objective
-Configure a numbered standard Access Control List (ACL) on a Cisco router to block traffic from a specific source IP address while allowing other network traffic.
+## Overview
+I set up a standard ACL on a router to block traffic from one PC while letting everything else communicate normally
 
-This lab demonstrates how standard ACLs filter traffic based on source IP addresses.
-
-## Network Equipment
-- 1 Cisco 1941 Router
-- 2 Cisco 2960 Switches
+## Equipment
+- 1 Cisco 1941 router
+- 2 Cisco 2960 switches
 - 3 PCs
 
-## Network Topology
-- R1 G0/0 connects to SW1.
-- R1 G0/1 connects to SW2.
-- PC1 and PC2 connect to SW1.
-- PC3 connects to SW2.
+## Topology
+- R1 G0/0 connects to SW1
+- R1 G0/1 connects to SW2
+- PC1 and PC2 connect to SW1
+- PC3 connects to SW2
 
-## IP Addressing
+## Addressing
 
 | Device | Interface | IP Address |
 |---|---|---|
@@ -26,28 +24,21 @@ This lab demonstrates how standard ACLs filter traffic based on source IP addres
 | PC2 | NIC | 192.168.10.12 |
 | PC3 | NIC | 192.168.20.11 |
 
-Subnet Mask: `255.255.255.0`
+Subnet mask: `255.255.255.0`
 
-## Access Control Policy
-- Block all traffic originating from PC3 (192.168.20.10).
-- Allow PC1 and PC2 to communicate normally.
-- Use a standard ACL to filter traffic based on source IP address.
+## What I Did
+- Configured the router interfaces and IP addresses
+- Made a numbered standard ACL that denies PC3 and permits everything else
+- Applied the ACL inbound on R1's G0/1, the interface PC3 connects through
+- Tested that PC1 and PC2 could still talk to each other and that PC3 was blocked
 
-## Cisco Technologies
-- Standard Access Control Lists (ACLs)
-- Numbered ACLs
-- Wildcard masks
-- Permit and deny statements
-- Inbound and outbound ACL application
+## Testing
+- `show ip interface brief` to check the router interfaces
+- `show access-lists` to see the configured ACL
+- `show running-config` to confirm where the ACL was applied
+- Pinged between PC1 and PC2
+- Pinged from PC3 to PC1 and PC2 and confirmed it failed
 
-## Testing and Verification
-- Verify router interfaces using `show ip interface brief`.
-- Display configured ACLs using `show access-lists`.
-- Verify ACL application using `show running-config`.
-- Test connectivity between PC1 and PC2.
-- Test connectivity from PC3 to PC1 and PC2.
-- Verify that PC3's traffic is denied.
-
-## Conclusion
-This lab demonstrates how standard ACLs control network traffic using source IP addresses. By denying a specific source IP address, a router can prevent traffic from that device from passing through the network while allowing other devices to communicate normally.
+## Takeaway
+A standard ACL only looks at the source IP, so it needs the right host address and has to be applied to an interface in the right direction
 
