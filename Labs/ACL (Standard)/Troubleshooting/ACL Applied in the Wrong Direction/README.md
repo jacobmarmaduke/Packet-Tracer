@@ -33,20 +33,10 @@ Takeaways:
 - An inbound ACL filters traffic as it comes into the interface
 - `show ip interface` can show which direction an ACL is applied in
 
-### Screenshots
 
-**Step 1: Problem**
+Screenshots:
+- Problem.png: PC3 could ping PC2
+- Diagnosis.png: the ACL was applied in the wrong direction
+- Fix.png: took the ACL off the outbound direction and applied in inbound
+- Verify.png: PC3 not able to ping PC2
 
-![Step 1 Problem](screenshots/step1-problem.png)
-
-**Step 2: Diagnosis**
-
-![Step 2 Diagnosis](screenshots/step2-diagnosis.png)
-
-**Step 3: Fix**
-
-![Step 3 Fix](screenshots/step3-fix.png)
-
-**Step 4: Verify**
-
-![Step 4 Verify](screenshots/step4-verify.png)
