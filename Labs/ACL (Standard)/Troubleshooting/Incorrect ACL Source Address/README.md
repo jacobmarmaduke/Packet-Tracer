@@ -35,20 +35,10 @@ Takeaways:
 - Double check the host's actual IP before changing anything
 - The ACL has to be applied to an interface in a direction or it will not work
 
-### Screenshots
 
-**Step 1: Problem**
+Screenshots:
+- Problem.png: PC3 could ping PC1
+- Diagnosis.png: the ACL referenced the wrong source IP address
+- Fix.png: deleted the ACL and remade it with correct source IP address
+- Verify.png: PC3 not able to ping PC1
 
-![Step 1 Problem](screenshots/step1-problem.png)
-
-**Step 2: Diagnosis**
-
-![Step 2 Diagnosis](screenshots/step2-diagnosis.png)
-
-**Step 3: Fix**
-
-![Step 3 Fix](screenshots/step3-fix.png)
-
-**Step 4: Verify**
-
-![Step 4 Verify](screenshots/step4-verify.png)
