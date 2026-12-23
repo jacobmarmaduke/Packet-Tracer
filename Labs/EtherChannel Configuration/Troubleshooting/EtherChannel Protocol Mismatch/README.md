@@ -34,3 +34,10 @@ Takeaways:
 - LACP uses `active` or `passive`, and PAgP uses `desirable` or `auto`
 - `show etherchannel summary` shows whether the ports actually bundled
 
+
+Screenshots:
+- Problem.png: Etherchannel could not form
+- Diagnosis.png: SW2 was using PAgP not LACP
+- Fix.png: changed SW2 to use LACP
+- Verify.png: Etherchannel formed
+
