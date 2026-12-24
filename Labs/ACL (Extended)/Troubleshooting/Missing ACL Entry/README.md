@@ -33,3 +33,9 @@ Takeaways:
 - `show access-lists` shows the entries and the match counters
 
 
+Screenshots:
+- Problem.png: PC2 could ping PC4
+- Diagnosis.png: the ACL did not included PC2
+- Fix.png: added PC2 to the ACL
+- Verify.png: PC2 not able to ping PC4 and ACL includes PC2 
+
