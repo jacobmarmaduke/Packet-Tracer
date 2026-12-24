@@ -26,9 +26,17 @@ end
 | Fix | Added it back with `channel-group 1 mode active` |
 | Result | Both links bundled in Port-channel 1 |
 
+
 Takeaways:
 
 - Every link you want in the EtherChannel has to be in the channel group
 - `show etherchannel summary` shows which ports are connected in the Etherchannel
 - LACP will bundle the ports both both sides have to use compatible modes
+
+
+Screenshots:
+- Problem.png: Etherchannel missing port member
+- Diagnosis.png: Etherchannel was missing on port Fa0/24 on SW2
+- Fix.png: Added Fa0/24 to the Etherchannel on SW2
+- Verify.png: Etherchannel formed
 
