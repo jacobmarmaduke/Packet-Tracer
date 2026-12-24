@@ -1,23 +1,14 @@
-# Extended ACL Configuration – Cisco Packet Tracer Lab
+# ACL (Extended) - Cisco Packet Tracer Lab
 
-## Objective
-Configure an Extended Access Control List (ACL) to control communication between specific devices on different VLANs. The goal is to prevent PC1 and PC2 from reaching PC4 while allowing other network traffic.
+## Overview
+I set up inter-VLAN routing on a router and then used an extended ACL to block PC1 and PC2 from reaching PC4, while everything else could still communicate
 
-## Network Equipment
-- 1 Cisco 1941 Router
-- 2 Cisco 2960 Switches
+## Equipment
+- 1 Cisco 1941 router
+- 2 Cisco 2960 switches
 - 4 PCs
 
-## Skills Demonstrated
-- VLAN configuration
-- Inter-VLAN routing
-- Router subinterfaces
-- 802.1Q trunking
-- Extended ACL configuration
-- Traffic filtering by source and destination IP address
-- Network troubleshooting
-
-## VLAN Configuration
+## VLANs
 
 | VLAN | Network | Default Gateway |
 |---|---|---|
@@ -25,32 +16,32 @@ Configure an Extended Access Control List (ACL) to control communication between
 | VLAN 20 | 192.168.20.0/24 | 192.168.20.1 |
 | VLAN 30 | 192.168.30.0/24 | 192.168.30.1 |
 
-## IP Addressing
+## Addressing
 
 | Device | IP Address | VLAN |
 |---|---|---|
-| PC1 | 192.168.10.10 | 10 |
-| PC2 | 192.168.10.11 | 10 |
-| PC3 | 192.168.20.10 | 20 |
-| PC4 | 192.168.30.10 | 30 |
+| PC1 | 192.168.10.11 | 10 |
+| PC2 | 192.168.10.12 | 10 |
+| PC3 | 192.168.20.11 | 20 |
+| PC4 | 192.168.30.11 | 30 |
 
-Subnet Mask: 255.255.255.0
+Subnet mask: 255.255.255.0
 
-## Cisco Technologies
-- VLANs 10, 20, and 30
-- Inter-VLAN Routing
-- Router Subinterfaces
-- 802.1Q Trunking
-- Extended ACL (Access Control List)
+## What I Did
+- Created VLANs 10, 20, and 30 and set up the trunk to the router
+- Configured router subinterfaces for inter-VLAN routing
+- Tested connectivity between the VLANs before adding the ACL
+- Made an extended ACL that blocks PC1 and PC2 from reaching PC4 and permits everything else
+- Tested again to confirm PC1 and PC2 were blocked from PC4 and the other traffic still worked
 
-## Testing and Verification
-- Verified communication between devices before applying the ACL.
-- Verified all PCs could reach their default gateways.
-- Tested communication between VLANs.
-- Configured an Extended ACL to block PC1 and PC2 from reaching PC4.
-- Verified other network communication remained permitted.
-- Used `show access-lists` to verify ACL matches.
+## Testing
+- Pinged between devices before applying the ACL
+- Pinged each PC's default gateway
+- Pinged between the VLANs
+- Applied the ACL and pinged PC4 from PC1 and PC2 to confirm it failed
+- Pinged between the other devices to confirm they still worked
+- `show access-lists` to check the ACL matches
 
-## Conclusion
-Successfully configured inter-VLAN routing and an Extended ACL to control traffic between specific source and destination IP addresses. This lab demonstrates how network administrators can restrict access to individual devices without blocking all communication between VLANs.
+## Takeaway
+An extended ACL can match on both source and destination, it can block specific devices from reaching each other without cutting off the whole VLAN
 
