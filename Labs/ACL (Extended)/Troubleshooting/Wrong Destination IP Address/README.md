@@ -34,3 +34,10 @@ Takeaways:
 - You should check the destination address when a deny rule isn't blocking anything
 - `show access-lists` shows the entries and the match counters
 
+
+Screenshots:
+- Problem.png: PC2 could ping PC4
+- Diagnosis.png: the ACL had the wrong destination IP address
+- Fix.png: removed the wrong destination IP address and add the correct one
+- Verify.png: PC2 not able to ping PC4 and ACL has the correct destination IP address
+
