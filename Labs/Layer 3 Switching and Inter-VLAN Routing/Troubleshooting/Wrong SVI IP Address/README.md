@@ -34,3 +34,9 @@ Takeaways:
 - A wrong gateway address will block anything leaving the subnet
 
 
+Screenshots:
+
+- Problem.png: PCs in VLAN 20 couldn't ping their default gateway 192.168.20.1
+- Diagnosis.png: The SVI for VLAN 20 had the wrong ip address 
+- Fix.png: Changed the ip address for the SVI of VLAN 20
+- Verify.png: PCs in VLAN 20 could ping their default gateway
