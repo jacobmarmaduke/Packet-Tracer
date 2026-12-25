@@ -1,31 +1,21 @@
-# Layer 3 Switching – Cisco Packet Tracer Lab
+# Layer 3 Switching: Cisco Packet Tracer Lab
 
-## Objective
-Configure a Cisco 3560 multilayer switch to perform inter-VLAN routing using Switch Virtual Interfaces (SVIs). This lab demonstrates how a Layer 3 switch can route traffic between multiple VLANs without requiring an external router.
+## Overview
+I set up a Cisco 3560 multilayer switch to route between two VLANs using SVIs, so no separate router was needed
 
-## Network Equipment
-- 1 Cisco 3560 Multilayer Switch
-- 2 Cisco 2960 Switches
+## Equipment
+- 1 Cisco 3560 multilayer switch
+- 2 Cisco 2960 switches
 - 4 PCs
 
-## Skills Demonstrated
-- VLAN configuration
-- Layer 2 switching
-- Layer 3 switching
-- Inter-VLAN routing
-- Switch Virtual Interfaces (SVIs)
-- 802.1Q trunking
-- IP routing configuration
-- Network troubleshooting
-
-## VLAN Configuration
+## VLANs
 
 | VLAN | Network | Default Gateway |
 |---|---|---|
 | VLAN 10 | 192.168.10.0/24 | 192.168.10.1 |
 | VLAN 20 | 192.168.20.0/24 | 192.168.20.1 |
 
-## IP Addressing
+## Addressing
 
 | Device | IP Address | VLAN |
 |---|---|---|
@@ -34,24 +24,22 @@ Configure a Cisco 3560 multilayer switch to perform inter-VLAN routing using Swi
 | PC3 | 192.168.20.11 | 20 |
 | PC4 | 192.168.20.12 | 20 |
 
-Subnet Mask: 255.255.255.0
+Subnet mask: 255.255.255.0
 
-## Cisco Technologies
-- Cisco Catalyst 3560 Multilayer Switching
-- VLANs 10 and 20
-- Switch Virtual Interfaces (SVIs)
-- `ip routing`
-- 802.1Q Trunking
-- Inter-VLAN Routing
+## What I Did
+- Created VLANs 10 and 20 and assigned the PC ports to them
+- Set up trunks between the switches
+- Created an SVI for each VLAN on the 3560 to act as the default gateway
+- Turned on `ip routing` so the 3560 could route between the VLANs
+- Tested pings within each VLAN and between the two VLANs
 
-## Testing and Verification
-- Verified VLAN assignments using `show vlan brief`.
-- Verified trunk connections using `show interfaces trunk`.
-- Verified SVI configuration using `show ip interface brief`.
-- Verified connected routes using `show ip route`.
-- Successfully tested communication between PCs in the same VLAN.
-- Successfully tested communication between PCs in different VLANs.
+## Testing
+- `show vlan brief` to check the VLAN assignments
+- `show interfaces trunk` to check the trunks
+- `show ip interface brief` to check the SVIs
+- `show ip route` to check the connected routes
+- Pinged between PCs in the same VLAN
+- Pinged between PCs in different VLANs
 
-## Conclusion
-Successfully configured a Cisco 3560 multilayer switch to perform inter-VLAN routing using SVIs. This lab demonstrates how enterprise networks can use Layer 3 switches to route traffic between VLANs without relying on an external router.
-
+## Takeaway
+A Layer 3 switch can do the inter-VLAN routing itself with SVIs and `ip routing` so you don't need a router
