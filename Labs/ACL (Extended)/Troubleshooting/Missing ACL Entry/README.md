@@ -10,7 +10,7 @@
 en
 conf t
 ip access-list extended BLOCK-PC1-PC2-TO-PC4
-20 deny ip host 192.168.10.12 host 192.168.30.11
+deny ip host 192.168.10.12 host 192.168.30.11
 end
 ```
 
