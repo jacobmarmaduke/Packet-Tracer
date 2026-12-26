@@ -1,22 +1,22 @@
-# EIGRP Configuration – Cisco Packet Tracer Lab
+# EIGRP Configuration: Cisco Packet Tracer Lab
 
-## Objective
-Configure Enhanced Interior Gateway Routing Protocol (EIGRP) across three routers to enable dynamic routing between three separate LAN networks. This lab demonstrates how EIGRP automatically discovers neighboring routers and exchanges routing information.
+## Overview
+I set up EIGRP on three routers so the three LANs could reach each other without any static routes
 
-## Network Equipment
-- 2 Cisco 1941 Routers (R1 and R3)
-- 1 Cisco 2911 Router (R2)
-- 3 Cisco 2960 Switches
+## Equipment
+- 2 Cisco 1941 routers (R1 and R3)
+- 1 Cisco 2911 router (R2)
+- 3 Cisco 2960 switches
 - 9 PCs
 
-## Network Topology
-Three routers connected in a linear topology, with each router serving its own LAN.
+## Topology
+Three routers in a line, each with its own LAN
 
-- R1 connects to SW1 and the first LAN.
-- R2 connects to R1, R3, and SW2, serving the middle LAN.
-- R3 connects to R2 and SW3, serving the third LAN.
+- R1 connects to SW1 and the first LAN
+- R2 connects to R1, R3, and SW2, serving the middle LAN
+- R3 connects to R2 and SW3, serving the third LAN
 
-## IP Addressing
+## Addressing
 
 | Device | Interface | IP Address | Subnet Mask |
 |---|---|---|---|
@@ -28,7 +28,7 @@ Three routers connected in a linear topology, with each router serving its own L
 | R3 | G0/0 | 10.0.0.6 | 255.255.255.252 |
 | R3 | G0/1 | 192.168.30.1 | 255.255.255.0 |
 
-### LAN Addressing
+## LANs
 
 | Network | Subnet | Default Gateway |
 |---|---|---|
@@ -36,30 +36,17 @@ Three routers connected in a linear topology, with each router serving its own L
 | LAN 2 | 192.168.20.0/24 | 192.168.20.1 |
 | LAN 3 | 192.168.30.0/24 | 192.168.30.1 |
 
-## Skills Demonstrated
-- Configuring EIGRP dynamic routing
-- Establishing EIGRP neighbor relationships
-- Configuring router interfaces and IP addressing
-- Advertising networks through EIGRP
-- Verifying dynamically learned routes
-- Testing end-to-end connectivity between LANs
+## What I Did
+- Configured the router interfaces and IP addresses
+- Turned on EIGRP on all three routers and advertised the networks
+- Checked that the neighbors came up and the routes showed up in the routing tables
+- Pinged between PCs on different LANs
 
-## Cisco Technologies
-- EIGRP
-- Dynamic Routing
-- IPv4 Addressing
-- /30 Point-to-Point Subnets
-- Cisco IOS
+## Testing
+- `show ip eigrp neighbors` to check the neighbors
+- `show ip route` to see the learned routes
+- `show ip protocols` to check the EIGRP config
 
-## Testing and Verification
-The following commands were used to verify the configuration:
-
-- `show ip eigrp neighbors` – Verify EIGRP neighbor relationships.
-- `show ip route` – View the routing table and dynamically learned routes.
-- `show ip protocols` – Verify EIGRP configuration.
-- `show ip eigrp topology` – View EIGRP topology information.
-- `ping` – Test connectivity between PCs on different LANs.
-
-## Conclusion
-This lab demonstrates how EIGRP provides dynamic routing between multiple networks. All three routers exchange routing information and learn remote network routes automatically, allowing devices across all three LANs to communicate without manually configuring static routes.
+## Takeaway
+With EIGRP the routers find each other and learn the remote networks on their own, so you don't have to type in static routes
 
