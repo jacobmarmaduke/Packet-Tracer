@@ -34,7 +34,12 @@ end
 Takeaways:
 
 - EIGRP routers need the same AS number to become neighbors
-- If the AS number doesn't match then no adjacency is formed, so no routes get exchanged
+- If the AS number doesn't match then no adjacency is formed and no routes are exchanged
 - `show ip eigrp neighbors` shows whether the adjacency is up
 
 
+Screenshots:
+- Problem.png: R1 and R2 couldn't become EIGRP neighbors
+- Diagnosis.png: R2 had the wrong AS number in the EIGRP process
+- Fix.png: corrected the AS number on R2
+- Verify.png: R1 and R2 became EIGRP neighbors
