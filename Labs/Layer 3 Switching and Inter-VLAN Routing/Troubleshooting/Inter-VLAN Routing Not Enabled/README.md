@@ -32,3 +32,8 @@ Takeaways:
 - If inter-VLAN pings fail, check that `ip routing` is in the config
 
 
+Screenshots:
+- Problem.png: PC1 could not ping PC3 in another VLAN
+- Diagnosis.png: IP routing was not enabled
+- Fix.png: Enabled IP routing
+- Verify.png: PC1 could ping PCs in the other VLAN
