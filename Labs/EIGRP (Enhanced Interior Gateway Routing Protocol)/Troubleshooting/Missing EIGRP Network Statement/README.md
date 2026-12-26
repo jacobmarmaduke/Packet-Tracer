@@ -32,3 +32,10 @@ Takeaways:
 - A router has to advertise its LAN or the other routers won't learn it
 - `show ip route` shows if the EIGRP routes actually showed up
 
+
+Screenshots:
+- Problem.png: PCs in R2's LAN couldn't ping PCs in R1's LAN
+- Diagnosis.png: R1 was missing an EIGRP network statement
+- Fix.png: added network statement
+- Verify.png: PCs in R2's LAN could ping PCs in R1's LAN and the missing EIGRP network statement was added to R2's IP routing table
+
