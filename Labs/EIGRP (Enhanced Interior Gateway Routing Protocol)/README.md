@@ -1,4 +1,4 @@
-# EIGRP Configuration: Cisco Packet Tracer Lab
+# EIGRP Configuration - Cisco Packet Tracer Lab
 
 ## Overview
 I set up EIGRP on three routers so the three LANs could reach each other without any static routes
