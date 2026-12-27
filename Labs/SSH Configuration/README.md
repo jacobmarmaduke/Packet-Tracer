@@ -1,28 +1,28 @@
-# SSH Configuration – Cisco Packet Tracer Lab
+# SSH Configuration - Cisco Packet Tracer Lab
 
-## Objective
-Configure Secure Shell (SSH) on a Cisco router to allow secure remote management over an IP network. This lab demonstrates how SSH provides encrypted remote access as a safer alternative to Telnet.
+## Overview
+I set up SSH on a router so it can be managed remotely over an encrypted connection instead of Telnet
 
-## Network Equipment
-- 1 Cisco 1941 Router (R1)
-- 1 Cisco 2960 Switch (SW1)
+## Equipment
+- 1 Cisco 1941 router (R1)
+- 1 Cisco 2960 switch (SW1)
 - 1 PC (PC1)
-- 1 Laptop (Laptop0)
+- 1 laptop (Laptop0)
 
-## Network Topology
-- R1 G0/0 connects to SW1 Gi0/1.
-- PC1 connects to SW1 Fa0/1.
-- Laptop0 connects to SW1 Fa0/2.
-- Laptop0 also uses a console cable for initial local router configuration.
+## Topology
+- R1 G0/0 connects to SW1 Gi0/1
+- PC1 connects to SW1 Fa0/1
+- Laptop0 connects to SW1 Fa0/2
+- Laptop0 also has a console cable to R1 for the initial setup
 
-## IP Addressing
+## Addressing
 
 | Device | Interface | IP Address | Subnet Mask | Default Gateway |
 |---|---|---|---|---|
 | R1 | G0/1 | 192.168.10.1 | 255.255.255.0 | N/A |
 | PC1 | Fa0 | 192.168.10.11 | 255.255.255.0 | 192.168.10.1 |
 
-## SSH Login Credentials
+## Login Credentials
 
 | Setting | Value |
 |---|---|
@@ -30,33 +30,20 @@ Configure Secure Shell (SSH) on a Cisco router to allow secure remote management
 | SSH Password | Lab123! |
 | Enable Secret | Cisco123! |
 
-## Skills Demonstrated
-- Configuring SSH version 2
-- Generating RSA encryption keys
-- Creating local user accounts
-- Configuring domain names
-- Securing VTY lines
-- Restricting remote access to SSH
-- Testing remote router management
-- Understanding console access versus remote access
+## What I Did
+- Set a hostname and domain name on R1 and generated the RSA keys
+- Turned on SSH version 2
+- Created a local user account for logins
+- Set the VTY lines to use local login and only allow SSH
+- Connected from the laptop over SSH, then confirmed Telnet was blocked
 
-## Cisco Technologies
-- Secure Shell (SSH)
-- RSA Encryption
-- Cisco IOS
-- Local Authentication
-- Virtual Terminal (VTY) Lines
-- IPv4 Addressing
+## Testing
+- `show ip ssh` to check SSH is on and which version
+- `show ip interface brief` to check the router interfaces
+- `show running-config` to review the SSH and VTY config
+- `ssh -l admin 192.168.10.1` from the laptop to test remote access
+- `telnet 192.168.10.1` to confirm Telnet is refused
 
-## Testing and Verification
+## Takeaway
+SSH works like Telnet for managing a router remotely, but the session is encrypted, and you can lock the VTY lines to SSH only
 
-The following commands were used to verify the configuration:
-
-- `show ip ssh` – Verify SSH status and version.
-- `show ip interface brief` – Verify router interface status.
-- `show running-config` – Review SSH and VTY configuration.
-- `ssh -l admin 192.168.10.1` – Test remote SSH access from the laptop.
-- `telnet 192.168.10.1` – Verify that Telnet access is blocked.
-
-## Conclusion
-This lab demonstrates how to configure secure remote management on a Cisco router using SSH. RSA encryption keys, local authentication, and restricted VTY access provide a more secure alternative to Telnet. Successful SSH access confirms that the router can be managed remotely over the network.
