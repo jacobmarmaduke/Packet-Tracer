@@ -36,3 +36,9 @@ Takeaways:
 - `show ip ssh` shows the SSH status and version
 
 
+Screenshots:
+- Problem.png: R1 using SSH version 1.5
+- Diagnosis.png: `show ip ssh` shows version 1.5
+- Fix.png: set SSH to version 2
+- Verify.png: `show ip ssh` confims version 2
+
