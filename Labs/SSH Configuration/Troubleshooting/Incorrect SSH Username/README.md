@@ -38,3 +38,10 @@ Takeaways:
 - The username in the SSH command has to match a configured account
 - `show running-config` shows which usernames are configured
 
+
+Screenshots:
+- Problem.png: SSH login failed
+- Diagnosis.png: wrong username on R1
+- Fix.png: removed wrong username and added correct username
+- Verify.png: SSH login successful
+
